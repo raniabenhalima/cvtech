@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Uppy CSS styles nécessaires pour le fonctionnement du modal */
+@import "https://releases.transloadit.com/uppy/v3.19.1/uppy.min.css";
+
+/* Styles personnalisés pour Uppy */
+.uppy-DashboardAddFiles-browse {
+  color: #2563eb !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font-weight: 500 !important;
+  display: inline !important;
+  visibility: visible !important;
+}
+
+.uppy-DashboardAddFiles-browse:hover {
+  color: #1d4ed8 !important;
+  text-decoration: underline !important;
+}
+
+.uppy-DashboardAddFiles-title {
+  font-size: 16px !important;
+  margin-bottom: 8px !important;
+  text-align: center !important;
+}
+
+.uppy-Dashboard-inner {
+  border-radius: 8px !important;
+}
+
+/* Forcer l'affichage de la zone d'ajout de fichiers */
+.uppy-DashboardAddFiles {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.uppy-DashboardAddFiles-info {
+  display: block !important;
+  text-align: center !important;
+  padding: 20px !important;
+}
+
+/* Style spécifique pour le texte de navigation */
+.uppy-DashboardAddFiles-info .uppy-DashboardAddFiles-browse {
+  margin: 0 4px !important;
+}
+
+/* Assurer que l'input file est accessible */
+.uppy-Dashboard-input {
+  position: absolute !important;
+  z-index: -1 !important;
+  opacity: 0 !important;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(210, 40%, 98%);
+  --foreground: hsl(222.2, 84%, 4.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222.2, 84%, 4.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222.2, 84%, 4.9%);
+  --primary: hsl(217.2, 91.2%, 59.8%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(215.4, 16.3%, 46.9%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
+  --accent: hsl(187.1, 71.5%, 32.2%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(214.3, 31.8%, 91.4%);
+  --input: hsl(214.3, 31.8%, 91.4%);
+  --ring: hsl(217.2, 91.2%, 59.8%);
+  --radius: 8px;
+
+  /* Sidebar shadow for professional look */
+  --sidebar-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  
+  /* Metric card hover effect */
+  --metric-card-hover-transform: translateY(-2px);
+  
+  /* CV card hover shadow */
+  --cv-card-hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.dark {
+  --background: hsl(222.2, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222.2, 84%, 4.9%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222.2, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(217.2, 91.2%, 59.8%);
+  --primary-foreground: hsl(222.2, 84%, 4.9%);
+  --secondary: hsl(217.2, 32.6%, 17.5%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217.2, 32.6%, 17.5%);
+  --muted-foreground: hsl(215, 20.2%, 65.1%);
+  --accent: hsl(187.1, 71.5%, 32.2%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217.2, 32.6%, 17.5%);
+  --input: hsl(217.2, 32.6%, 17.5%);
+  --ring: hsl(212.7, 26.8%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .sidebar-shadow {
+    box-shadow: var(--sidebar-shadow);
+  }
+  
+  .metric-card:hover {
+    transform: var(--metric-card-hover-transform);
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .cv-card:hover {
+    box-shadow: var(--cv-card-hover-shadow);
+    transition: all 0.3s ease;
+  }
+}
+
+/* Uppy file uploader styles customization */
+.uppy-Dashboard-inner {
+  border-radius: var(--radius) !important;
+}
+
+.uppy-Dashboard--modal {
+  z-index: 50 !important;
+}
+
+.uppy-Dashboard-AddFiles-title {
+  font-family: 'Inter', sans-serif !important;
+}
